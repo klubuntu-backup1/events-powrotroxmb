@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    
+<script type="text/javascript" src="src/vliste.json"></script> 
+<body>
+
+<p id="links"></p>
+<p id="linksl"></p>
+<p id="rlink"></p>
+
+<script>
+
+var  i, x = "";
+
+// datavid[1] = "youtube.com/watch?v=DlymAWj8";
+dtv = datavid.length;
+
+
+for (i in datavid) {
+  x += datavid[i] + "<br>";
+}
+
+rl = Math.floor(Math.random()*dtv);
+randl = datavid[rl]
+
+
+document.getElementById("links").innerHTML = x;
+document.getElementById("linksl").innerHTML = dtv;
+document.getElementById("rlink").innerHTML = randl;
+
+
+
+</script>
+
+</body>
+</html>

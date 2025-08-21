@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    
+<script type="text/javascript" src="src/vlist.json"></script> 
+<body>
+
+<p id="demo"></p>
+
+<script>
+
+                var listValues, i, x = "";
+listValues = datavid;
+// listValues.ytid[1] = "youtube.com/watch?v=DlymAWj8";
+
+
+for (i in listValues.ytid) {
+  x += listValues.ytid[i] + "<br>";
+}
+document.getElementById("demo").innerHTML = x;
+
+var keys = Object.keys(ytid);
+var lend = keys.length;
+
+alert(lend);
+
+</script>
+
+</body>
+</html>

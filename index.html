@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="no-js" lang="">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Czekamy na powrót RoxMb (już niedługo)</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/228006f19a.js" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="src/oczekiwanie.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <link rel="stylesheet" href="http://github.hubspot.com/odometer/themes/odometer-theme-train-station.css" />
+    <link rel="stylesheet" href="src/oczekiwanie.css" />
+    <script src="src/odometer.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script type="text/javascript" src="jquery.youtube-background.js?v=1.0.8"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#ytframe').fadeOut(0);
+            var videoId = "https://www.youtube.com/watch?v=J7nvsz2FSFw"
+            videoId = videoId.replace('https://www.youtube.com/watch?v=', '');
+            $("#backimg").attr("src", "http://img.youtube.com/vi/" + videoId + "/0.jpg");
+
+
+        });
+
+        function pokazfilm() {
+            window.location.href = "https://youtu.be/J7nvsz2FSFw"
+        }
+
+        function pokazkanal() {
+            window.location.href = "https://youtube.com/RoxMbPlay"
+        }
+
+        function pokazinfo() {
+            var openinfo = 0
+            var popup = document.getElementById("info");
+            if (openinfo == 1) {
+                popup.classList.toggle("hide");
+                var openinfo = 0
+            } else {
+                popup.classList.toggle("show");
+                var openinfo = 1
+            }
+
+        }
+        setInterval(chchover, 500);
+
+        function chchover() {
+            var isHovered = $('#RoxMb-film').is(":hover");
+            var isHoveredframe = $('#ytframe').is(":hover");
+            var pokazfilm = document.getElementById("ytframe");
+            if (isHovered == true) {
+                //pokazfilm.classList.toggle("show");
+                $('#ytframe').fadeIn(500);
+            } else {
+                if (isHoveredframe == true) {
+                    $('#ytframe').fadeIn(0);
+                } else {
+                    $('#ytframe').fadeOut(600);
+                }
+            }
+
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <main>
+            <div class="example-marquee">
+                <div id="ytbg" data-ytbg-fade-in="true" data-ytbg-mute-button="true" data-youtube="https://www.youtube.com/watch?v=J7nvsz2FSFw"></div>
+                <div class="youtube-controls" style="position: absolute; top: 10px; right: 55px; z-index: 2;"><i id="RoxMb-film" class="fa fa-youtube" aria-hidden="true" onclick="pokazfilm();"></i><img id="RoxMb-kanal" src="src/roxmb-logo.png" onclick="pokazkanal()"></img>
+                </div>
+                <div id="ytframe" class="yts" style="position: absolute; top: 60px; right: 25px; z-index: 2;">
+                    <img id="backimg" height="120px;" width="200px;" src="" onclick="pokazfilm()"></img>
+                </div>
+                <div class="content">
+                    <div class="inner">
+                        <h1>Film RoxMb pojawi się za :</h1>
+                        <div id="timer">
+                            <div id="tpack1">
+                                <div id="time1" class="odometer">24</div>
+                                <div id="text-time1">
+                                    <h3>Godzin</h3>
+                                </div>
+                            </div>
+                            <div id="tpack2">
+                                <div id="time2" class="odometer">12</div>
+                                <div id="text-time2">
+                                    <h3>Minut</h3>
+                                </div>
+                            </div>
+                            <div id="tpack3">
+                                <div id="time3" class="odometer">32</div>
+                                <div id="text-time3">
+                                    <h3>Sekund</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <h1 id="checkRoxMb"></h1>
+
+                        <div id="footer-info">
+                            <h5>Odśwież stronę aby zobaczyć inny losowy film RoxMb</h5>
+                            <span id="infopage">&copy; 2021 Klubuntu 
+                            <div class="infopopup" onclick="pokazinfo()">
+                                <info>Infomacje</info></span
+                >
+                <span class="popuptext" id="info">Strona nie jest stworzona przez RoxMb.</br>
+                    Na stronie wykorzystano filmy <a href="http://youtube.com/RoxMbPlay">RoxMb</a>.</br>
+                    Po odliczeniu czasu powinien pokazać się najnowszy film RoxMb.
+                    Licznik jest ustawiony do planowej godziny powrotu RoxMb.
+                </span>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="text/javascript">
+        jQuery(document).ready(function() {
+            jQuery("[data-youtube]").youtube_background();
+            waitRoxMbvideo();
+        });
+    </script>
+</body>
+
+</html>
